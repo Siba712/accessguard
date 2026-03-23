@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome — AccessGuard{% endblock %}
+
+{% block extra_style %}
+<style>
+  /* Background */
+  body {
+    background: url("/static/city.jpg") no-repeat center center/cover;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Dark overlay like Cisco */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    z-index: 0;
+  }
+
+  /* Main container */
+  main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeIn 1s ease;
+  }
+
+  /* Welcome card (glass effect) */
+  .welcome-hero {
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.8s ease;
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1.5rem;
+    transition: transform 0.3s ease;
+  }
+
+  .avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  /* Text styles */
+  h1 {
+    color: white;
+    font-weight: 600;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Info grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    width: 100%;
+  }
+
+  /* Cards */
+  .info-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  /* Hover effect */
+  .info-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Labels */
+  .label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Values */
+  .value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  /* Button */
+  .btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.6rem 2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    background: #1a73e8;
+    border-color: #1a73e8;
+    transform: scale(1.05);
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center; gap: 0;">
+  <div class="welcome-hero">
+    <div class="avatar">👤</div>
+    <div class="security-tag" style="margin-bottom: 0.75rem;">AUTHENTICATED USER</div>
+    <h1 style="font-size: 2rem;">Welcome, {{ name }}!</h1>
+    <p style="color: var(--muted); margin-top: 0.5rem;">You are securely logged into AccessGuard.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="label">Logged in as</div>
+      <div class="value">{{ email }}</div>
+    </div>
+
+    <div class="info-card">
+      <div class="label">Your role</div>
+      <div class="value">
+        <span class="badge badge-user">user</span>
+      </div>
+    </div>
+
+    <div class="info-card" style="grid-column: span 2;">
+      <div class="label">Session security</div>
+      <div class="value" style="color: var(--success);">✓ Verified via SHA-256 hash comparison</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <a href="/login">
+      <button class="btn btn-outline" style="padding: 0.6rem 2rem;">
+        Sign Out
+      </button>
+    </a>
+  </div>
+</div>
+{% endblock %}

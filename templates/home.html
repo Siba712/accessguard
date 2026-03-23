@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}AccessGuard — Home{% endblock %}
+
+{% block extra_style %}
+<style>
+  /* General Layout */
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    background-color: #F4F5F7;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    max-width: 640px;
+    margin-bottom: 3rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    color: #0073e6;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 span {
+    color: #00aaff; /* Cisco-style accent */
+  }
+
+  .hero p {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .cta-row .btn {
+    width: auto;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .cta-row .btn:hover {
+    background-color: #005d8a;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  .cta-row .btn-outline {
+    background-color: transparent;
+    border: 2px solid #0073e6;
+    color: #0073e6;
+    font-weight: 600;
+  }
+
+  .cta-row .btn-outline:hover {
+    background-color: #0073e6;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  /* Features Grid */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 960px;
+    margin-top: 3rem;
+  }
+
+  .feat-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .feat-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+  }
+
+  .feat-card .icon {
+    font-size: 2rem;
+    color: #0073e6;
+    margin-bottom: 1rem;
+  }
+
+  .feat-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+  }
+
+  .feat-card p {
+    color: #777;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Security Tag */
+  .security-tag {
+    font-weight: 600;
+    background-color: #0073e6;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center;">
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="security-tag">🔒 CYBERSECURITY LAB PROJECT</div>
+    <h1>Welcome to <span>AccessGuard</span></h1>
+    <p>A secure authentication system demonstrating real-world cybersecurity principles — password hashing, brute-force protection, login monitoring, RBAC, and SQL injection prevention.</p>
+    <div class="cta-row">
+      <a href="/register"><button class="btn">Create Account</button></a>
+      <a href="/login"><button class="btn btn-outline">Sign In</button></a>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="features">
+    <div class="feat-card">
+      <div class="icon">🔑</div>
+      <h3>SHA-256 Hashing</h3>
+      <p>Passwords never stored as plaintext. Always hashed before saving to DB.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">🛡️</div>
+      <h3>Brute-Force Protection</h3>
+      <p>Accounts lock automatically after 3 failed login attempts.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">📋</div>
+      <h3>Audit Logging</h3>
+      <p>Every login attempt is recorded with timestamp and IP address.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">👥</div>
+      <h3>Role-Based Access</h3>
+      <p>Admins and users are redirected to separate, role-specific pages.</p>
+    </div>
+    <div class="feat-card">
+      <div class="icon">💉</div>
+      <h3>SQL Injection Safe</h3>
+      <p>All queries use parameterized statements — no raw string concatenation.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
